@@ -188,6 +188,18 @@ class BirthdayMusicEngine {
     osc.stop(end + 0.05);
   }
 
+  private unlockSilentBuffer(ctx: AudioContext): void {
+    try {
+      const buffer = ctx.createBuffer(1, 1, 22050);
+      const source = ctx.createBufferSource();
+      source.buffer = buffer;
+      source.connect(ctx.destination);
+      source.start(0);
+    } catch {
+      // Ignore if buffer unlock isn't permitted yet
+    }
+  }
+
   private scheduleVerse(baseTime: number): void {
     for (const note of MELODY) {
       const start = baseTime + note.beat * BEAT_SEC;
@@ -223,16 +235,30 @@ class BirthdayMusicEngine {
     }, 450);
   }
 
-  async play(): Promise<boolean> {
+  async play(fromGesture = false): Promise<boolean> {
     const ctx = this.ensureContext();
     if (!ctx) return false;
 
-    try {
-      if (ctx.state === 'suspended') {
-        await ctx.resume();
+    if (fromGesture) {
+      // Trigger unlock synchronously inside the user gesture call stack for iOS Safari
+      this.unlockSilentBuffer(ctx);
+    }
+
+    if (ctx.state !== 'running') {
+      try {
+        const resumePromise = ctx.resume();
+        if (fromGesture) {
+          await resumePromise;
+        } else {
+          // On passive page load, Chromium/Safari may leave resume() pending forever until a gesture
+          await Promise.race([
+            resumePromise,
+            new Promise<void>((resolve) => window.setTimeout(resolve, 150)),
+          ]);
+        }
+      } catch {
+        return false;
       }
-    } catch {
-      return false;
     }
 
     if (ctx.state !== 'running') {
@@ -263,7 +289,7 @@ class BirthdayMusicEngine {
     if (this.playing) {
       this.pause();
     } else {
-      await this.play();
+      await this.play(true);
     }
   }
 

@@ -25,30 +25,54 @@ export default function App() {
 
   const openTimerRef = useRef<number | null>(null);
   const autoUnlockedRef = useRef(false);
+  const manuallyPausedRef = useRef(false);
 
-  // Sync UI state with Web Audio birthday music engine and attempt autoplay on mount
+  // Sync UI state with Web Audio birthday music engine and attempt autoplay on mount + first gesture
   useEffect(() => {
     const unsubscribe = birthdayMusic.subscribe(setIsMusicPlaying);
 
-    void birthdayMusic.play().then((started) => {
+    const events: Array<keyof WindowEventMap> = ['click', 'touchend', 'pointerdown', 'keydown'];
+
+    const removeUnlockListeners = () => {
+      for (const evt of events) {
+        window.removeEventListener(evt, unlockOnGesture, true);
+      }
+    };
+
+    const unlockOnGesture = (event: Event) => {
+      if (autoUnlockedRef.current || manuallyPausedRef.current) {
+        removeUnlockListeners();
+        return;
+      }
+      // If user clicked the explicit music toggle button, let its handler decide
+      const target = event.target as HTMLElement | null;
+      if (target?.closest('[data-testid="music-toggle-button"]')) {
+        return;
+      }
+      void birthdayMusic.play(true).then((started) => {
+        if (started) {
+          autoUnlockedRef.current = true;
+          removeUnlockListeners();
+        }
+      });
+    };
+
+    // Register listeners synchronously so the very first tap/click anywhere unlocks audio immediately
+    for (const evt of events) {
+      window.addEventListener(evt, unlockOnGesture, { capture: true, passive: true });
+    }
+
+    // Also attempt immediate autoplay for browsers/settings that allow it
+    void birthdayMusic.play(false).then((started) => {
       if (started) {
         autoUnlockedRef.current = true;
+        removeUnlockListeners();
       }
     });
 
-    const unlockOnGesture = () => {
-      if (autoUnlockedRef.current) return;
-      autoUnlockedRef.current = true;
-      void birthdayMusic.play();
-    };
-
-    window.addEventListener('pointerdown', unlockOnGesture, { once: true });
-    window.addEventListener('keydown', unlockOnGesture, { once: true });
-
     return () => {
       unsubscribe();
-      window.removeEventListener('pointerdown', unlockOnGesture);
-      window.removeEventListener('keydown', unlockOnGesture);
+      removeUnlockListeners();
       if (openTimerRef.current !== null) {
         window.clearTimeout(openTimerRef.current);
       }
@@ -64,8 +88,13 @@ export default function App() {
 
     // Trigger celebratory confetti burst & start Happy Birthday song automatically
     setBurstToken((n) => n + 1);
-    autoUnlockedRef.current = true;
-    void birthdayMusic.play();
+    if (!manuallyPausedRef.current) {
+      void birthdayMusic.play(true).then((started) => {
+        if (started) {
+          autoUnlockedRef.current = true;
+        }
+      });
+    }
 
     if (openTimerRef.current !== null) {
       window.clearTimeout(openTimerRef.current);
@@ -88,8 +117,18 @@ export default function App() {
   }, []);
 
   const handleToggleMusic = useCallback(() => {
-    autoUnlockedRef.current = true;
-    void birthdayMusic.toggle();
+    if (birthdayMusic.isPlaying()) {
+      manuallyPausedRef.current = true;
+      autoUnlockedRef.current = true;
+      birthdayMusic.pause();
+    } else {
+      manuallyPausedRef.current = false;
+      void birthdayMusic.play(true).then((started) => {
+        if (started) {
+          autoUnlockedRef.current = true;
+        }
+      });
+    }
   }, []);
 
   const handleCelebrate = useCallback(() => {
