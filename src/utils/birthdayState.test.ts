@@ -44,7 +44,9 @@ test('all birthday memory photos have unique sources and non-empty captions', ()
   assert.equal(BIRTHDAY_MEMORIES.length, 8);
   assert.equal(hasUniquePhotoSources(BIRTHDAY_MEMORIES.map((m) => m.src)), true);
   for (const memory of BIRTHDAY_MEMORIES) {
-    assert.ok(memory.src.startsWith('/assets/aistudio/'));
+    assert.ok(
+      memory.src.startsWith('/assets/aistudio/') || memory.src.startsWith('/src/assets/images/'),
+    );
     assert.ok(memory.title.trim().length > 0);
     assert.ok(memory.caption.trim().length > 0);
   }

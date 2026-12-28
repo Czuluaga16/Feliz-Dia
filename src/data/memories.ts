@@ -42,7 +42,7 @@ export const BIRTHDAY_MEMORIES: MemoryPhoto[] = [
   },
   {
     id: 'krater-ilustracion',
-    src: '/assets/aistudio/image_9f1f034d.png',
+    src: '/src/assets/images/krater_cartoon_clean_1798478509711.jpg',
     title: 'En versión dibujo',
     caption: 'La foto del parque hecha dibujo.',
     momentTag: 'Caricatura',
