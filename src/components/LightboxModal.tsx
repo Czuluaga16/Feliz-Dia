@@ -92,18 +92,13 @@ export function LightboxModal({
         className="flex max-h-[84vh] w-full max-w-4xl flex-col items-center gap-4"
         onClick={(e) => e.stopPropagation()}
       >
-        <div className="relative flex max-h-[68vh] w-full items-center justify-center overflow-hidden rounded-xl bg-black/30">
+        <div className="relative flex max-h-[80vh] w-full items-center justify-center overflow-hidden rounded-xl bg-black/30">
           <img
             src={photo.src}
             alt={photo.title}
             referrerPolicy="no-referrer"
-            className="max-h-[68vh] w-auto max-w-full rounded-xl object-contain shadow-2xl"
+            className="max-h-[80vh] w-auto max-w-full rounded-xl object-contain shadow-2xl"
           />
-        </div>
-        <div className="max-w-xl text-center text-[#FCF8F2]">
-          <h3 className="font-display text-xl font-semibold sm:text-2xl">
-            {photo.title}
-          </h3>
         </div>
       </div>
 

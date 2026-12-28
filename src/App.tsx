@@ -26,18 +26,16 @@ export default function App() {
   const openTimerRef = useRef<number | null>(null);
   const autoUnlockedRef = useRef(false);
 
-  // Sync UI state with Web Audio birthday music engine
+  // Sync UI state with Web Audio birthday music engine and attempt autoplay on mount
   useEffect(() => {
     const unsubscribe = birthdayMusic.subscribe(setIsMusicPlaying);
 
-    // Attempt immediate autoplay as requested by user
     void birthdayMusic.play().then((started) => {
       if (started) {
         autoUnlockedRef.current = true;
       }
     });
 
-    // If browser blocked unmuted autoplay, automatically unlock on first user interaction anywhere
     const unlockOnGesture = () => {
       if (autoUnlockedRef.current) return;
       autoUnlockedRef.current = true;

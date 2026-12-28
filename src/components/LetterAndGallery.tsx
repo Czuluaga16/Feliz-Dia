@@ -40,11 +40,6 @@ function MemoryCard({
           style={{ objectPosition: photo.objectPosition ?? 'center' }}
         />
       </div>
-      <div className="px-1.5 pb-1.5 pt-3 text-center">
-        <h3 className="font-display text-lg font-semibold leading-snug text-[#2B1F24]">
-          {photo.title}
-        </h3>
-      </div>
     </button>
   );
 }
@@ -98,7 +93,7 @@ export function LetterAndGallery({
                 type="button"
                 onClick={() => onSelectPhoto(fullIndex)}
                 aria-label={`Ampliar recuerdo: ${photo.title}`}
-                className={`${isOuter ? 'hidden sm:block' : 'block'} -mx-1.5 w-[116px] shrink-0 cursor-pointer rounded-md border border-[#E6D7C7] bg-white p-1.5 pb-3 text-left shadow-[0_14px_30px_rgba(43,31,36,0.14)] transition-all duration-300 hover:z-30 hover:-translate-y-3 hover:rotate-0 hover:scale-105 hover:shadow-[0_22px_40px_rgba(43,31,36,0.22)] focus-visible:z-30 focus-visible:outline-none focus-visible:ring-4 focus-visible:ring-[#C9963B]/50 sm:mx-0 sm:w-[144px] sm:p-2 sm:pb-4 md:w-[178px]`}
+                className={`${isOuter ? 'hidden sm:block' : 'block'} -mx-1.5 w-[116px] shrink-0 cursor-pointer rounded-md border border-[#E6D7C7] bg-white p-1.5 text-left shadow-[0_14px_30px_rgba(43,31,36,0.14)] transition-all duration-300 hover:z-30 hover:-translate-y-3 hover:rotate-0 hover:scale-105 hover:shadow-[0_22px_40px_rgba(43,31,36,0.22)] focus-visible:z-30 focus-visible:outline-none focus-visible:ring-4 focus-visible:ring-[#C9963B]/50 sm:mx-0 sm:w-[144px] sm:p-2 md:w-[178px]`}
                 style={{
                   transform: `translateY(${translateY}px) rotate(${rotation}deg)`,
                   zIndex: idx === 2 ? 15 : 10 + (2 - Math.abs(idx - 2)),
@@ -113,9 +108,6 @@ export function LetterAndGallery({
                     style={{ objectPosition: photo.objectPosition ?? 'center' }}
                   />
                 </div>
-                <p className="mt-1.5 truncate px-0.5 text-center font-display text-[10px] italic text-[#6E5A5E] sm:mt-2 sm:text-xs">
-                  {photo.momentTag}
-                </p>
               </button>
             );
           })}
