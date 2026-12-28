@@ -94,10 +94,10 @@ export const BIRTHDAY_LETTER = {
   greeting: '¡Feliz cumpleaños!',
   lead: 'Quise hacerte este detalle para desearte un muy feliz día y agradecerte por todos los buenos momentos que hemos compartido.',
   paragraphs: [
-    'No hacen falta grandes planes para pasarla bien: basta una salida, reírnos un rato, tomarnos una foto o simplemente conversar. Gracias por esos pequeños momentos y por ser siempre tan buena gente.',
-    'Quiero que sepas que siempre puedes contar con mi amistad y con lo que necesites, ya sea para celebrar, para charlar o si en algún momento necesitas una mano.',
-    'Espero que este nuevo año te traiga mucha salud, tranquilidad y cosas buenas. Que pases un cumpleaños muy bueno, rodeada de las personas que quieres.',
+    'Gracias de verdad por todos los raticos que hemos compartido. Los valoro mucho y me alegra haberte coincidido.',
+    'Ojalá el otro año podamos vernos para tomarnos un café y charlar un buen rato. De nuevo, gracias por cada uno de esos raticos y por la buena energía que siempre tienes.',
+    'Te aprecio y sobra decir que  cuentas con mi amistad sincera y con mi apoyo para lo que necesites.',
   ],
   closing: '¡Pásala muy bien en tu día!',
-  signature: 'Siempre cuenta conmigo',
+  signature: 'FELIZ CUMPLEAÑOS',
 };
