@@ -92,7 +92,7 @@ export const BIRTHDAY_MEMORIES: MemoryPhoto[] = [
 export const BIRTHDAY_LETTER = {
   eyebrow: 'Para tu cumpleaños',
   greeting: '¡Feliz cumpleaños!',
-  lead: 'Quise hacerte este detalle para desearte un muy feliz día y agradecerte por todos los buenos momentos que hemos compartido.',
+  lead: 'Quise hacerte este detalle para desearte un muy feliz día y agradecer por los raticos compartidos, que fueron pocos, pero disfruté mucho.',
   paragraphs: [
     'Gracias de verdad por todos los raticos que hemos compartido. Los valoro mucho y me alegra haberte conocido.',
     'Ojalá el otro año podamos vernos para tomarnos un café y charlar un buen rato. De nuevo, gracias por cada uno de esos raticos y por la buena energía que siempre tienes.',
